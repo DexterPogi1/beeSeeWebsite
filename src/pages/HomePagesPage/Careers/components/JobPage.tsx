@@ -102,6 +102,16 @@ const JobPage: React.FC = () => {
     return () => observer.disconnect();
   }, [job]);
 
+  const titleLength = job?.title.length || 0;
+
+  const dynamicFontSize = isMobile
+    ? titleLength > 30
+      ? 'clamp(28px, 6vw, 60px)'
+      : 'clamp(40px, 9vw, 90px)'
+    : titleLength > 30
+      ? 'clamp(36px, 5vw, 72px)'
+      : 'clamp(42px, 10vw, 110px)';
+
   // Loading State
   return isLoading ? (
     <div className="min-h-screen bg-[#000] flex items-center justify-center">
@@ -193,7 +203,7 @@ const JobPage: React.FC = () => {
               className="mb-6 md:mb-10 max-w-3xl mx-auto px-2"
               style={{
                 fontFamily: '"Bebas Neue", sans-serif',
-                fontSize: isMobile ? 'clamp(40px, 9vw, 90px)' : 'clamp(42px, 10vw, 110px)',
+                fontSize: dynamicFontSize,
                 lineHeight: isMobile ? '1.1' : '1',
                 color: 'var(--beesee-light)',
                 textShadow: isMobile ? '0 6px 25px rgba(0,0,0,0.8)' : '0 4px 30px rgba(0,0,0,0.6)',

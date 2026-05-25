@@ -532,7 +532,7 @@ export default function TableApplicants({
                 </div>
 
                 {/* Desktop Table View */}
-                <div className="hidden md:block overflow-x-auto p-3">
+                <div className="overflow-x-auto scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-transparent p-3">
                     {visibleRows.length === 0 ? (
                         <div className="flex flex-col items-center justify-center py-16">
                             <Mail size={48} style={{ color: COLORS.textMuted }} strokeWidth={1.5} />
@@ -541,7 +541,7 @@ export default function TableApplicants({
                             </p>
                         </div>
                     ) : (
-                        <table className="min-w-full divide-y divide-gray-200">
+                        <table className="min-w-[700px] divide-y divide-gray-200">
                             <thead className="bg-white sticky top-0">
                                 <tr>
                                     {/* <th className="px-4 py-3">

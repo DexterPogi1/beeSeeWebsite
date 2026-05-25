@@ -125,19 +125,21 @@ const Apply: React.FC<ApplyProps> = ({ isOpen, onClose, jobTitle, jobId, preScre
   type FileField = 'resume' | 'port_folio';
 
   const allowedMimeTypes = new Set([
+    'application/pdf',
     'image/jpeg',
     'image/png',
     'image/gif',
-    'application/pdf',
-    'application/msword',
-    'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-    'text/plain',
-    'application/vnd.ms-excel',
-    'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+    'image/webp'
   ]);
 
+
   const allowedExtensions = new Set([
-    'jpg', 'jpeg', 'png', 'gif', 'pdf', 'txt', 'xls', 'xlsx'
+    'pdf',
+    'jpg',
+    'jpeg',
+    'png',
+    'gif',
+    'webp'
   ]);
 
   const isAllowedFile = (file: File) => {
@@ -655,7 +657,7 @@ const Apply: React.FC<ApplyProps> = ({ isOpen, onClose, jobTitle, jobId, preScre
                     <input
                       type="file"
                       id="resume-upload"
-                      accept=".pdf,.txt,.xls,.xlsx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,.jpg,.jpeg,.png,.gif,image/jpeg,image/png,image/gif"
+                      accept=".pdf,.jpg,.jpeg,.png,.gif,.webp,application/pdf,image/jpeg,image/png,image/gif,image/webp"
                       onChange={handleFileChange('resume')}
                       className="hidden"
                     />
@@ -709,7 +711,7 @@ const Apply: React.FC<ApplyProps> = ({ isOpen, onClose, jobTitle, jobId, preScre
                     ref={portfolioInputRef}
                     type="file"
                     id="portfolio-upload"
-                    accept=".pdf,.txt,.xls,.xlsx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,.jpg,.jpeg,.png,.gif,image/jpeg,image/png,image/gif"
+                    accept=".pdf,.jpg,.jpeg,.png,.gif,.webp,application/pdf,image/jpeg,image/png,image/gif,image/webp"
                     onChange={handleFileChange('port_folio')}
                     className="hidden"
                   />
