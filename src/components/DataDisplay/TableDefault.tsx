@@ -214,7 +214,7 @@ export default function TableDefault({
           className={`${RADIUS.container} ${SPACING.containerPadding} border`} 
           style={{ background: COLORS.surface, borderColor: COLORS.border }}
         >
-          <div className="hidden md:block overflow-x-auto px-3 py-2">
+          <div className="overflow-x-auto scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-transparent p-3">
             {visibleRows.length === 0 ? (
               <div className="flex flex-col items-center justify-center py-16">
                 <Mail size={48} style={{ color: COLORS.textMuted }} strokeWidth={1.5} />
@@ -223,7 +223,7 @@ export default function TableDefault({
                 </p>
               </div>
             ) : (
-              <table className="min-w-full divide-y divide-gray-200">
+              <table className="min-w-[700px] divide-y divide-gray-200">
                 <thead className="bg-white sticky top-0">
                   <tr>
                     {safeColumns.map((column) => (

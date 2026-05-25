@@ -673,7 +673,7 @@ export default function TableInterview({
                 </p>
               </div>
             ) : (
-              <table className="min-w-full divide-y divide-gray-200">
+              <table className="min-w-[700px] divide-y divide-gray-200">
                 <thead className="sticky top-0 bg-white">
                   <tr>
                     {columns.map((column) => (

@@ -422,7 +422,7 @@ const JobPostingForm: React.FC = () => {
                     onChange={handleInputChange}
                     options={[
                       { value: "Full-time", label: "Full-time" },
-                      { value: "Part-time", label: "Part-time" },
+                      { value: "Part-time", label: "Part-time" }, 
                       { value: "Internship", label: "Internship" },
                       { value: "Contract", label: "Contract" },
                     ]}
